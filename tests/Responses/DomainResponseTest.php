@@ -83,6 +83,7 @@ it('parses event dates without losing the date, time or timezone', function (str
 ])->with([
     'date only' => ['2024-12-04', '2024-12-04 00:00:00.000000+01:00', '2024-12-03 23:00:00.000000'],
     'UTC' => ['2024-02-29T23:59:58Z', '2024-02-29 23:59:58.000000+00:00', '2024-02-29 23:59:58.000000'],
+    'fractional UTC' => ['2024-02-29T23:59:58.123456Z', '2024-02-29 23:59:58.123456+00:00', '2024-02-29 23:59:58.123456'],
     'negative offset' => ['2024-12-04T23:45:56.123456-03:30', '2024-12-04 23:45:56.123456-03:30', '2024-12-05 03:15:56.123456'],
     'positive offset' => ['2024-12-04T00:15:30+05:45', '2024-12-04 00:15:30.000000+05:45', '2024-12-03 18:30:30.000000'],
 ]);
@@ -104,7 +105,7 @@ it('normalizes Zulu timestamps to UTC so Intl consumers can format them', functi
         $date->getTimezone(),
     );
 
-    expect($formatter->format($date))->not->toBeFalse();
+    expect($formatter->format($date))->toBe('February 29, 2024');
 })->with([DomainResponse::class, IpResponse::class]);
 
 it('does not invent a date for invalid event values', function (string $responseClass, ?string $input, string $exceptionClass) {
