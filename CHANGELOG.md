@@ -2,6 +2,15 @@
 
 All notable changes to `laravel-rdap` will be documented in this file.
 
+## 1.5.3 - 2026-11-30
+
+### Fixed
+
+- Normalize RDAP event timestamps ending in `Z` to the `UTC` timezone so `IntlDateFormatter` can format them. Applies to all four date accessors on both domain and IP responses. Thanks to @mbardelmeijer in https://github.com/spatie/laravel-rdap/pull/64.
+- Preserve fractional seconds, explicit offsets, date-only handling, and existing missing/invalid event behavior. Return types, timestamp values, JSON timestamps, and raw response data remain unchanged. For Zulu timestamps, the returned Carbon timezone name is now `UTC` instead of `Z`.
+
+**Full Changelog**: https://github.com/spatie/laravel-rdap/compare/1.5.2...1.5.3
+
 ## 1.5.2 - 2026-11-06
 
 ### Fixed
