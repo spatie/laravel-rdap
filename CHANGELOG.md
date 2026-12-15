@@ -2,6 +2,17 @@
 
 All notable changes to `laravel-rdap` will be documented in this file.
 
+## 1.6.0 - 2026-12-15
+
+### Added
+
+- Support lookups for `.it.com` domains through their dedicated RDAP server, `https://rdap.it.com/`. Thanks to @bessone (Riccardo Bessone) in https://github.com/spatie/laravel-rdap/pull/65.
+- Add regression coverage for the dedicated server and confirm ordinary `.com` domains and lookalike suffixes still use the IANA `.com` server.
+
+If your published `rdap` config already defines `additional_tld_servers`, add the `it.com` mapping there to enable it. Custom arrays continue to replace the bundled defaults.
+
+**Full Changelog**: https://github.com/spatie/laravel-rdap/compare/1.5.3...1.6.0
+
 ## 1.5.3 - 2026-11-30
 
 ### Fixed
@@ -67,10 +78,10 @@ No breaking changes.
 
 ### What's Changed
 
-* Bump ramsey/composer-install from 3 to 4 by @dependabot[bot] in https://github.com/spatie/laravel-rdap/pull/53
-* Bump dependabot/fetch-metadata from 2.5.0 to 3.0.0 by @dependabot[bot] in https://github.com/spatie/laravel-rdap/pull/54
-* Bump dependabot/fetch-metadata from 3.0.0 to 3.1.0 by @dependabot[bot] in https://github.com/spatie/laravel-rdap/pull/55
-* Bump actions/checkout from 6 to 7 by @dependabot[bot] in https://github.com/spatie/laravel-rdap/pull/56
+* Bump ramsey/composer-install from 3 to 4 by @dependabot\[bot\] in https://github.com/spatie/laravel-rdap/pull/53
+* Bump dependabot/fetch-metadata from 2.5.0 to 3.0.0 by @dependabot\[bot\] in https://github.com/spatie/laravel-rdap/pull/54
+* Bump dependabot/fetch-metadata from 3.0.0 to 3.1.0 by @dependabot\[bot\] in https://github.com/spatie/laravel-rdap/pull/55
+* Bump actions/checkout from 6 to 7 by @dependabot\[bot\] in https://github.com/spatie/laravel-rdap/pull/56
 * Return null dates for objects without events by @Grendel7 in https://github.com/spatie/laravel-rdap/pull/57
 
 ### New Contributors
@@ -103,8 +114,8 @@ No breaking changes.
 
 * Update issue template by @AlexVanderbist in https://github.com/spatie/laravel-rdap/pull/45
 * Cache domain responses by @allnetru in https://github.com/spatie/laravel-rdap/pull/47
-* Bump actions/checkout from 3 to 5 by @dependabot[bot] in https://github.com/spatie/laravel-rdap/pull/44
-* Bump stefanzweifel/git-auto-commit-action from 4 to 6 by @dependabot[bot] in https://github.com/spatie/laravel-rdap/pull/43
+* Bump actions/checkout from 3 to 5 by @dependabot\[bot\] in https://github.com/spatie/laravel-rdap/pull/44
+* Bump stefanzweifel/git-auto-commit-action from 4 to 6 by @dependabot\[bot\] in https://github.com/spatie/laravel-rdap/pull/43
 
 ### New Contributors
 
