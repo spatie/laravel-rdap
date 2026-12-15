@@ -82,6 +82,16 @@ it('prefers the additional servers over the iana list', function () {
     expect($this->rdapDns->getServerForTld('com'))->toBe('https://rdap.example.com/');
 });
 
+it('uses the dedicated it.com server without changing other com lookups', function () {
+    Http::preventStrayRequests();
+    fakeIanaServers();
+
+    expect($this->rdapDns->getServerForDomain('example.it.com'))->toBe('https://rdap.it.com/');
+    expect($this->rdapDns->getServerForTld('it.com'))->toBe('https://rdap.it.com/');
+    expect($this->rdapDns->getServerForDomain('example.com'))->toBe('https://rdap.verisign.com/com/v1/');
+    expect($this->rdapDns->getServerForDomain('example.notit.com'))->toBe('https://rdap.verisign.com/com/v1/');
+});
+
 it('can use an additional server when iana is unreachable', function () {
     Http::fake(fn () => throw new ConnectionException('IANA is unavailable'));
     config(['rdap.additional_tld_servers' => ['be' => 'https://rdap.example.be/']]);
